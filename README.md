@@ -2,13 +2,15 @@
 
 **How often would a spam filter interrupt a normal conversation?** In my three-class SMS project, a pair of linear SVMs flagged **1 of 1,199 normal messages** on validation. The same decision rule caught **278 of 294** spam or phishing messages.
 
-[Explore the errors](#explore-the-errors) · [Compare models](#compare-models) · [Reproduce the results](#reproduce-the-results)
+[Open the live demo](https://yirenyinjiuzui.github.io/sms-classification/) · [Explore the errors](#explore-the-errors) · [Compare models](#compare-models) · [Reproduce the results](#reproduce-the-results)
 
 ![Validation dashboard showing 278 warnings, 16 misses, the confusion matrix and model comparison](preview.png)
 
 ## Explore the errors
 
-Download the repository ZIP, extract it and open [explore.html](explore.html) offline in English or Chinese. Switch from **Any warning** to **Exact type** and select the cell for spam predicted as phishing.
+Switch from **Any warning** to **Exact type** and select the cell for spam predicted as phishing. The viewer uses aggregate validation counts only.
+
+For offline use, [download the ZIP](https://codeload.github.com/yirenyinjiuzui/sms-classification/zip/refs/heads/main), extract it and open `explore.html` in a browser. Both versions support English and Chinese.
 
 | Actual ↓ / predicted → | Normal | Spam | Phishing |
 | --- | ---: | ---: | ---: |
@@ -16,7 +18,7 @@ Download the repository ZIP, extract it and open [explore.html](explore.html) of
 | Spam | 15 | 100 | 11 |
 | Phishing | 1 | 16 | 151 |
 
-Of the **44 three-class errors**, one would interrupt a normal conversation, 16 would miss a warning and 27 would give the wrong reason for a warning. Here, a prediction of spam or phishing triggers a warning. There was no live deployment.
+Of the **44 three-class errors**, one would interrupt a normal conversation, 16 would miss a warning and 27 would give the wrong reason for a warning. Here, a prediction of spam or phishing triggers a warning. The demo displays the results without classifying new messages.
 
 - **Warning recall** was 278 / 294 = **94.56%**. This includes 11 spam messages called phishing and 16 phishing messages called spam.
 - **Exact subtype accuracy among unwanted texts** was 251 / 294 = **85.37%**. Only the 100 correct spam labels and 151 correct phishing labels count.
